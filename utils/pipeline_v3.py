@@ -22,6 +22,16 @@ import nltk
 from nltk.tokenize.treebank import TreebankWordDetokenizer
 from unidecode import unidecode
 
+# Recent NLTK versions stop any regex call that takes more than 5 s of wall-clock time (nltk.redos).
+# Every lyric tokenizes in well under 0.1 s, so a hit only happens when the machine pauses during the
+# long cleaning run (sleep, heavy load), which aborts the whole notebook cell. The patterns are NLTK's
+# own and the input is plain lyrics, so the guard is switched off. Older NLTK versions have no guard.
+try:
+    import nltk.redos
+    nltk.redos.DEFAULT_TIMEOUT = None
+except ImportError:
+    pass
+
 # Keep these global so they aren't rebuilt for every single word/row
 LEMMATIZER = nltk.stem.WordNetLemmatizer()
 STEMMER = nltk.stem.PorterStemmer()

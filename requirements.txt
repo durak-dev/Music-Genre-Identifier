@@ -18,6 +18,10 @@ textblob>=0.19
 torch>=2.8
 transformers>=4.57
 umap-learn>=0.5.12
+gensim>=4.4          # Word2Vec (4.4 is the first release that supports numpy 2 / scipy >= 1.14)
+keras>=3.6           # runs on the torch backend, set in word2vec_nn.ipynb
+keras-tuner>=1.4.7
+six>=1.16            # needed by keras-tuner and kaggle, but not installed by them
 
 # data download and notebooks
 kaggle>=2.2
