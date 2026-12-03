@@ -7,10 +7,9 @@ __pycache__/
 *.kv
 *.keras
 nn_hyperband/
-!Word2Vec/output_files/word2vec_param_testing.csv
-!Word2Vec/output_files/hyperband_top5.csv
-!Word2Vec/output_files/nn_training_log.csv
-!Word2Vec/output_files/submission_w2v_nn.csv
+word2vec_output/**/*.h5
+word2vec_output/**/*.png
+word2vec_output/**/*.json
 !validation/*.csv
 CLAUDE.local.md
 .claude/settings.local.json
