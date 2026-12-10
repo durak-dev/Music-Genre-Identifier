@@ -1,15 +1,24 @@
+# Data: downloaded from Kaggle and rebuilt by preprocessing_unified.ipynb
 data/
+
+# Models, checkpoints and run results: rebuilt by the notebooks, and too large for GitHub
+models/
+
+# Data and weights saved anywhere else by mistake
 *.parquet
 *.csv
-__pycache__/
-*.pyc
 *.npy
+*.npz
 *.kv
 *.keras
-nn_hyperband/
-word2vec_output/**/*.h5
-word2vec_output/**/*.png
-word2vec_output/**/*.json
-!validation/*.csv
+*.joblib
+*.safetensors
+*.pt
+
+# Python
+__pycache__/
+*.pyc
+
+# Local Claude Code settings
 CLAUDE.local.md
 .claude/settings.local.json

@@ -11,14 +11,14 @@ Three genre classifiers were built, ranging from count-based embeddings to a fin
 | Approach | Notebook | Val accuracy | Val macro F1 |
 |---|---|---|---|
 | Always predict the largest genre (pop) | | 0.41 | |
-| Word2Vec (Skip-gram, 300d) song vectors + dense neural network | [word2vec_nn.ipynb](word2vec_nn.ipynb) | 0.465 | 0.413 |
-| Own GloVe (25d) + TF-IDF + histogram gradient boosting, tuned with Hyperband | [classic_ML.ipynb](classic_ML.ipynb) | 0.602 | 0.492 |
-| Fine-tuned `distilroberta-base` | [transformers.ipynb](transformers.ipynb), [transformer_evaluation.ipynb](transformer_evaluation.ipynb) | 0.627 | 0.587 (0.596 with prior correction) |
+| Word2Vec (Skip-gram, 300d) song vectors + dense neural network | [word2vec_nn.ipynb](word2vec_nn.ipynb) | 0.482 | 0.424 |
+| Own GloVe (25d) + TF-IDF + histogram gradient boosting, tuned with Hyperband | [classic_ML.ipynb](classic_ML.ipynb) | 0.601 | 0.490 |
+| Fine-tuned `distilroberta-base` | [transformers.ipynb](transformers.ipynb), [transformer_evaluation.ipynb](transformer_evaluation.ipynb) | 0.631 | 0.590 |
 
 Summary of the findings:
 
-- **Word2Vec.** Averaging word vectors throws away most of what distinguishes a song. A dense network does no better than a logistic regression on the same vectors, and a CNN + BiGRU over the word sequence did not help either (0.413), so the embeddings are the limit, not the classifier.
-- **Classic ML.** The tree ensembles clearly beat naive Bayes and logistic regression. Adding 1000 TF-IDF columns to the GloVe vectors gave gradient boosting about 5.5 points of macro F1, and Hyperband tuning another 3.5. One-vs-rest and classifier-chain variants of the random forest raised accuracy but almost gave up on the small genres.
+- **Word2Vec.** Averaging word vectors throws away most of what distinguishes a song. A dense network is only about one point better than a logistic regression on similar vectors, and a CNN + BiGRU over the word sequence did not help either (0.413), so the embeddings are the limit, not the classifier.
+- **Classic ML.** The tree ensembles clearly beat naive Bayes and logistic regression. Adding 1000 TF-IDF columns to the GloVe vectors gave gradient boosting about 5.5 points of macro F1, and Hyperband tuning another 3.2. One-vs-rest and classifier-chain variants of the random forest raised accuracy but almost gave up on the small genres.
 - **Transformer.** Reading the lyrics in context with light cleaning only (stopwords, punctuation and casing kept) gives the best results by a wide margin. The training uses a class-weighted loss, removes repeated lines, and truncates long songs to head + tail (Sun et al., 2019).
 
 ## Sentiment Analysis
@@ -48,11 +48,9 @@ utils/
   GloVe.py                    PyTorch implementation of GloVe (Pennington et al., 2014)
   long_lyrics.py              Handling of songs over the 512-token transformer limit
   funcs.py                    Co-occurrence matrix, song vectors, diagnose/compare plots, Hyperband
-
-old/                          Earlier versions, superseded by the files above
 ```
 
-The `data/` folder, model files and generated outputs (`word2vec_output/`, `models/`) are not tracked by git. Running the notebooks recreates them.
+The `data/` and `models/` folders are not tracked by git. `data/` holds the downloaded and preprocessed data, `models/` the trained models, checkpoints and results of the notebooks (`models/classic/`, `models/glove/`, `models/transformers/`, `models/word2vec/`). Running the notebooks recreates them.
 
 ## Setup
 

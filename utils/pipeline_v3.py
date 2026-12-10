@@ -1,19 +1,14 @@
-"""Lyrics preprocessing pipeline, version 3.
+"""Lyrics preprocessing pipeline.
 
-Combines `utils/pipeline_v2.py` and `transformers/pipeline_transformers.py`:
+* Stopwords are removed once in `main_pipeline`, after contractions are expanded
+  (not in `regex_cleaner`, where "don't" would still be intact).
+* Negations ("no", "nor", "not") are kept, because removing them flips the meaning of a line.
+* A wide set of apostrophe look-alikes is normalised to "'" before punctuation is stripped.
+* A final gate after all transforms keeps only plain ASCII letter tokens with 2+ characters
+  that are not stopwords (this also removes the trailing-space tokens `unidecode` produces
+  for CJK characters, and stopwords that only appear after lemmatization).
 
-From pipeline_transformers.py
-    * Stopwords are removed once in `main_pipeline`, after contractions are expanded
-      (not in `regex_cleaner`, where "don't" would still be intact).
-    * Negations ("no", "nor", "not") are kept, because removing them flips the meaning of a line.
-
-From pipeline_v2.py
-    * A wider set of apostrophe look-alikes is normalised to "'" before punctuation is stripped.
-    * A final gate after all transforms keeps only plain ASCII letter tokens with 2+ characters
-      that are not stopwords (this also removes the trailing-space tokens `unidecode` produces
-      for CJK characters, and stopwords that only appear after lemmatization).
-
-The public API is the same as before: `main_pipeline(raw_text, tokenized_output=True)`.
+Public API: `main_pipeline(raw_text, tokenized_output=True)`.
 """
 import re
 
